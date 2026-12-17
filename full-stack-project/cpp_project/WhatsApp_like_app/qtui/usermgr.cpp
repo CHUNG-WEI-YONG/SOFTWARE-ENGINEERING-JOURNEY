@@ -1,5 +1,6 @@
 #include "usermgr.h"
 #include <QJsonArray>
+#include <mutex>
 
 UserMgr::UserMgr():_user_info(nullptr),_chat_loaded(0),_contact_loaded(0){}
 UserMgr::~UserMgr()
@@ -9,6 +10,7 @@ UserMgr::~UserMgr()
 
 void UserMgr::Reset()
 {
+    lock_guard<std::mutex> lock(_mtx);
         // 1. 基础认证与身份信息归零
         _uid = 0;
         _token.clear();
@@ -49,7 +51,7 @@ void UserMgr::SetToken(QString token)
 
 std::shared_ptr<UserInfo> UserMgr::GetUserInfo()
 {
-
+    std::lock_guard<std::mutex> lock(_mtx);
     return _user_info;
 }
 
@@ -70,6 +72,7 @@ QString UserMgr::returnLogo() const
 
 int UserMgr::GetUid() const
 {
+
     return _user_info->_uid;
 }
 
@@ -94,11 +97,13 @@ QString UserMgr::GetName() const{
 
 void UserMgr::SetUserInfo(std::shared_ptr<UserInfo> user)
 {
+    std::lock_guard<std::mutex> lock(_mtx);
     _user_info=user;
 }
 
 void UserMgr::AppendApplyList(QJsonArray array)
 {
+    std::lock_guard<std::mutex> lock(_mtx);
     for(const QJsonValue &value:array){
         auto name=value["name"].toString();
         auto icon=value["icon"].toString();
@@ -278,6 +283,7 @@ bool UserMgr::HasThreadHistory(int thread_id)
 
 void UserMgr::AppendMsgToThread(int thread_id, std::shared_ptr<ChatDataBase> msg)
 {
+    std::lock_guard<std::mutex> lock(_mtx);
     if (thread_id <= 0 || !msg) return;
     auto data = GetThreadData(thread_id);
     if(!data){

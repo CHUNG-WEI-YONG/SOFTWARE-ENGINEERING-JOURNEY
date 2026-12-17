@@ -8,6 +8,17 @@
 #include "userdata.h"
 #include <vector>
 #include "authfriend.h"
+#include <QQueue>
+
+class TcpThread: public std::enable_shared_from_this<TcpThread>{
+public:
+    TcpThread();
+    ~TcpThread();
+
+private:
+    QThread *_tcp_thread;
+};
+
 class TcpMgr:public QObject , public Singleton<TcpMgr>, public std::enable_shared_from_this<TcpMgr>
 {
     Q_OBJECT
@@ -20,7 +31,8 @@ private:
     friend Singleton<TcpMgr>;
     void initHandlers();
     void HandleMessage(ReqId d,int len,QByteArray data);
-    QTcpSocket _socket;
+    void RegisterMetaType();
+    QTcpSocket *_socket{nullptr};
     QString _host;
     uint16_t _port;
     QByteArray _buffer;
@@ -29,10 +41,22 @@ private:
     quint16 _message_len;
     QMap<ReqId,std::function<void(ReqId d,int len,QByteArray data)>>_handlers;
     std::vector<std::shared_ptr<ApplyInfo>> _apply_list;
+    QQueue<QByteArray> _send_queue;
+    //正在发送的包
+    QByteArray  _current_block;
+    //当前已发送的字节数
+    qint64        _bytes_sent;
+    //是否正在发送
+    bool _sending;
+
 
 public slots:
     void slot_tcp_connect(Serverinfo);
     void slot_send_data(ReqId id, QByteArray data);
+    void slot_init();
+    void slot_ready_read();
+    void slot_disconnected();
+    void slot_byte_written(qint64 byte);
 
 signals:
     void sig_con_success(bool bsuccess=true);

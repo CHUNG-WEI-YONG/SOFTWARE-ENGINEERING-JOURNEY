@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	
+	<!-- disabled calling original file-->
+	<link href="main_new.css" rel="stylesheet" type="text/css" />
+	<script language="javascript" src="js/jquery-1.8.2.min.js"></script>
+	<script language="javascript" src="js/logic_new.js"></script>
+	<script language="javascript" src="js/qrcode_new.js"></script>
+	<script language="javascript" src="js/ui-default-pc.js"></script>
+
+	<!-- new  -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<link rel="stylesheet" href="css/main.css">
+	<link rel="shortcut icon" href="image/favico.ico" type="image/x-icon"/>
+
+	<title>Identity Authentication System</title>
+
+<!-- editting banner start -->
+<style>
+.alert {
+  padding: 20px;
+  background-color: #5c001f;
+  color: white;
+}
+
+.closebtn {
+  margin-left: 15px;
+  color: white;
+  font-weight: bold;
+  float: right;
+  font-size: 22px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.closebtn:hover {
+  color: black;
+}
+</style>
+<!-- editting banner end -->
+
+</head>
+<body>
+
+
+
+	<ul id="logout_tools" style="display:none">
+		<li id="flux_cx" class="white link-fluxcheck"><a href="https://smartzone22.utm.my:9998/SubscriberPortal/hotspotlogin
+
+" id="flux" target="_blank"></a>
+	</li></ul>
+
+	<div class="container">
+		<div class="row justify-content-center align-self-center">
+			<div class="col col-lg-6 col-md-8 col-sm-10 my-5">
+				<div class="card login" id="mode_password" style="">
+<!-- editting banner starts -->
+<div class="alert">
+  <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span> 
+  <strong>INQUIRY? UTMWiFi Hotline: <br>012 302 7900 or utmwifi@utm.my</strong>
+</div>
+<!-- edditting banner end -->
+					<div class="card-body">
+						<div class="logo-box mb-5">
+							<img class="logo img-fluid" src="image/utm_logo.png">
+						</div>
+
+		<form class="m-login__form m-form" name="login" method=POST action="https://smartzone22.utm.my:9998/SubscriberPortal/hotspotlogin">
+								<div class="form-group m-form__group">
+									<label for="password_name">UTMID</label>
+									<input class="form-control m-input"   type="text" name="username" autocomplete="username" aria-describedby="Enter UTMID" autofocus="" onkeyup="this.value = this.value.toLowerCase();">
+									<i class="fa fa-user fa-lg" aria-hidden="true" ></i>
+									<!-- &#61447 fontawesome placeholder for user-->
+								</div>
+								<div class="form-group m-form__group">
+									<label for="password_pwd">Password</label>
+									<input class="form-control m-input m-login__form-input--last" type="password" name="password" autocomplete="current-password" aria-describedby="Enter Password">
+									<i class="fa fa-lock fa-lg" aria-hidden="true"></i>
+									<!-- &#61475 fontawesome placeholder for password-->
+								</div>
+
+		<input type="hidden" name="sip" value="utm-vsz-new.utm.my">
+		<input type="hidden" name="mac" value="c8:84:8c:01:3f:c0">
+		<input type="hidden" name="uip" value="10.160.33.179">
+		<input type="hidden" name="client_mac" value="60:FF:9E:0B:02:4C">
+		<input type="hidden" name="dn" value="utm-vsz-new.utm.my">
+		<input type="hidden" name="url" value="http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-images-idx3-ubyte.gz">
+		<input type="hidden" name="ssid" value="UTMWiFi">
+
+<div class="custom-control custom-checkbox" hidden="">
+								<input type="checkbox" class="custom-control-input" id="rememberPwd" checked="checked">
+								<label class="custom-control-label" for="rememberPwd">Remember Me</label>
+							</div>
+							<!--div class="custom-control custom-checkbox">
+								<input type="checkbox" class="custom-control-input" name="tnc" id="tnc">
+								<label class="custom-control-label" for="tnc">I agree to the <a href="https://cict.utm.my/internet-policy/" target="_blank">Terms and Conditions</a></label>
+							</div-->										
+								<div class="m-login__form-action">
+									<!--button id="m_login_signin_submit" class="btn m-btn--pill    btn-warning m-btn--wide"-->
+									<button class="btn btn-primary btn-block btn-login my-4" type="submit">Log in</button>
+										<!--Login-->
+									</button>
+								</div>
+							</form>		
+						<!--form class="form-login" method=POST action="http://161.139.20.49:9997/SubscriberPortal/hotspotlogin">
+							<div class="form-group">
+								<label for="password_name">UTMID</label>
+								<input type="text" class="form-control" name="une" id="password_name" aria-describedby="Enter UTMID" autofocus="" onkeyup="this.value = this.value.toLowerCase();">
+							</div>
+							<div class="form-group">
+								<label for="password_pwd">Password</label>
+								<input type="password" class="form-control" name="pass" aria-describedby="Enter Password" id="password_pwd">
+							</div>
+							<!-- Remember me is hidden -->
+							<!--div class="custom-control custom-checkbox" hidden="">
+								<input type="checkbox" class="custom-control-input" id="rememberPwd" checked="checked">
+								<label class="custom-control-label" for="rememberPwd">Remember Me</label>
+							</div>
+							<div class="custom-control custom-checkbox">
+								<input type="checkbox" class="custom-control-input" name="tnc" id="tnc">
+								<label class="custom-control-label" for="tnc">I agree to the <a href="https://cict.utm.my/internet-policy/" target="_blank">Terms and Conditions</a></label>
+							</div-->
+							<div class="login_box_msg shiftKey alert alert-warning mt-4" role="alert" style="display:none;">
+								<dl style="margin:0;">
+									<dt></dt>
+									<dd style="margin:0;">Caps Lock is on</dd>
+								</dl>
+							</div>
+							<!-- <button class="btn btn-primary btn-block btn-login my-4" type="submit">Log in</button> -->
+							<!-- input name="btlogin" class="btn btn-primary btn-block btn-login my-4" onclick="onpwdLogin();" type="button" value="Log In" id="password_submitBtn"--> </form>
+
+					
+
+
+						</form><!-- /form -->
+						<a href="https://utmid.utm.my/gk/password-reset/" target="_blank" class="forgot-password">Forgot the password?</a>						
+					</div>
+				</div>
+
+				<div class="card login" id="mode_logout" style="display:none;">
+					<div class="card-body text-center">
+						<div class="logo-box mb-5">
+							<img class="logo img-fluid" src="image/utm_logo.png">
+						</div>
+						<div class="login_head mt-4">
+							<h5>Login successful</h5>
+							<p>Dear <b id="logout_name"></b>, you have successfully logged in!</p>
+						</div>
+						<div class="login_box_msg alert alert-warning mt-4" role="alert" style="display:none;">
+							<dl style="margin:0;">
+								<dt></dt>
+								<dd style="margin:0;"></dd>
+							</dl>
+						</div>
+						<input id="logout_submitBtn" name="btlogin" class="btn btn-warning btn-login mt-4" onclick="onLogout();" type="button" value="Log Out">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="form" style="display:none">
+		<input type="button" class="l" id="sms_getCodeBtn" onclick="" value="Send">
+	</div>
+
+	<script language="javascript" src="jquery-1.js"></script>
+	<!-- <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script> -->
+	<!-- new -->
+	<script src="logic_new.js"></script>
+	<script src="ui-default-pc.js"></script>
+
+
+</body></html>

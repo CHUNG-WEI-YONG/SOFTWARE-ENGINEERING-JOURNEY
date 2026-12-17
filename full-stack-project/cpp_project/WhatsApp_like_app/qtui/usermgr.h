@@ -80,6 +80,7 @@ private:
     QMap<int,std::shared_ptr<ChatThreadInfo>> _thread_map;
     QMap<int , int >_uid_to_thread_id;
     int _cur_load_chat_index;
+    std::mutex _mtx;
 
 
 

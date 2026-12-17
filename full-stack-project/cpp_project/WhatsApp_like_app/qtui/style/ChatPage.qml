@@ -196,6 +196,18 @@ Rectangle {
                 }
             }
         }
+
+        onSig_file_upload_state_changed: (friendName, fileName, isPaused) => {
+                if (friendName === chatPage.currentFriendName) {
+                    for (var i = chatHistoryModel.count - 1; i >= 0; --i) {
+                        var item = chatHistoryModel.get(i);
+                        if (item.type === "file" && item.content === fileName) {
+                            chatHistoryModel.setProperty(i, "isPaused", isPaused);
+                            break;
+                        }
+                    }
+                }
+            }
     }
 
     component ClickedLabel : Item {
@@ -387,11 +399,11 @@ Rectangle {
                     Item {
                         id: bubbleContainer
 
-                        height: chatItemRow.isFile ? 80 :
-                                (chatItemRow.isText ? textContent.implicitHeight + 20 : 160)
+                        height: chatItemRow.isFile ? 95 :
+                                    (chatItemRow.isText ? textContent.implicitHeight + 20 : 160)
 
-                        width: chatItemRow.isFile ? 260 :
-                               (chatItemRow.isText ? Math.min(textContent.implicitWidth + 30, parent.width * 0.6) : 200)
+                        width: chatItemRow.isFile ? 270 : // 🎯 宽度稍微微调加宽至 270
+                                   (chatItemRow.isText ? Math.min(textContent.implicitWidth + 30, parent.width * 0.6) : 200)
 
                         anchors.top: nameLabel.bottom
                         anchors.topMargin: 4
@@ -450,70 +462,156 @@ Rectangle {
                             anchors.fill: parent
                             anchors.margins: 10
 
-                            Row {
-                                id: fileMainRow
-                                anchors.top: parent.top
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                spacing: 10
+                            Column {
+                                anchors.fill: parent
+                                spacing: 6
 
-                                Image {
-                                    id: fileIcon
-                                    width: 40; height: 40
-                                    source: "qrc:/rc/chat_picture/filedir.png"
-                                    fillMode: Image.PreserveAspectFit
-                                }
+                                // 顶层：文件图标、名称、大小及状态文字
+                                Row {
+                                    width: parent.width
+                                    height: 40
+                                    spacing: 10
 
-                                Column {
-                                    width: parent.width - fileIcon.width - 10
-                                    spacing: 3
-
-                                    Label {
-                                        width: parent.width
-                                        text: model.content || "File"
-                                        font.family: "Microsoft YaHei"; font.pixelSize: 13; font.bold: true; color: "#2C3E50"
-                                        elide: Text.ElideMiddle
+                                    Image {
+                                        id: fileIcon
+                                        width: 36; height: 36
+                                        source: "qrc:/rc/chat_picture/filedir.png"
+                                        fillMode: Image.PreserveAspectFit
+                                        anchors.verticalCenter: parent.verticalCenter
                                     }
 
-                                    Row {
-                                        width: parent.width
+                                    Column {
+                                        width: parent.width - fileIcon.width - 10
+                                        spacing: 2
+                                        anchors.verticalCenter: parent.verticalCenter
+
                                         Label {
-                                            text: model.fileSize || "File Transfer"
-                                            font.family: "Microsoft YaHei"; font.pixelSize: 11; color: "#7F8C8D"
+                                            width: parent.width
+                                            text: model.content || "File"
+                                            font.family: "Microsoft YaHei"; font.pixelSize: 13; font.bold: true; color: "#2C3E50"
+                                            elide: Text.ElideMiddle
                                         }
 
-                                        Item { width: 10; height: 1 }
+                                        Row {
+                                            width: parent.width
+                                            spacing: 8
 
-                                        Label {
-                                            font.family: "Microsoft YaHei"; font.pixelSize: 11
-                                            color: model.isDone ? "#27AE60" : "#E67E22"
-                                            text: model.isDone ? "✓ Complete" : (model.progress + "%")
+                                            Label {
+                                                text: model.fileSize || "File Transfer"
+                                                font.family: "Microsoft YaHei"; font.pixelSize: 11; color: "#7F8C8D"
+                                            }
+
+                                            Label {
+                                                font.family: "Microsoft YaHei"; font.pixelSize: 11
+                                                color: model.isDone ? "#27AE60" : (model.isPaused ? "#E67E22" : "#3498DB")
+                                                text: model.isDone ? "✓ Complete" :
+                                                      (model.isPaused ? "Paused (" + model.progress + "%)" : (model.progress + "%"))
+                                            }
                                         }
                                     }
                                 }
-                            }
 
-                            ProgressBar {
-                                id: uploadProgressBar
-                                anchors.bottom: parent.bottom
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                height: 4
-                                from: 0; to: 100
-                                value: model.progress !== undefined ? model.progress : 0
-                                visible: !model.isDone
+                                // 中层：仅在【未完成】状态下展示操作按钮行（暂停/恢复/取消）
+                                Row {
+                                    width: parent.width
+                                    height: 22
+                                    spacing: 8
+                                    visible: !model.isDone && chatItemRow.isMe // 仅对自己未发完的文件显示控制按钮
 
-                                background: Rectangle { radius: 2; color: "#E0E0E0" }
-                                contentItem: Item {
+                                    // 🎯【暂停 / 恢复按钮】
                                     Rectangle {
-                                        width: uploadProgressBar.visualPosition * parent.width
-                                        height: parent.height; radius: 2; color: "#2ECC71"
+                                        width: 65; height: 22
+                                        radius: 11
+                                        color: pauseBtnArea.containsMouse ? (model.isPaused ? "#27AE60" : "#D35400")
+                                                                          : (model.isPaused ? "#2ECC71" : "#E67E22")
+
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: model.isPaused ? "Resume" : "Pause"
+                                            color: "#FFFFFF"
+                                            font.family: "Microsoft YaHei"
+                                            font.pixelSize: 10
+                                            font.bold: true
+                                        }
+
+                                        MouseArea {
+                                            id: pauseBtnArea
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                var willPause = !model.isPaused;
+                                                chatHistoryModel.setProperty(index, "isPaused", willPause);
+
+                                                if (typeof cppBridge !== 'undefined') {
+                                                    if (willPause) {
+                                                        console.log("⏸️ [QML] 点击暂停发送文件:", model.content);
+                                                        cppBridge.pauseUploadFromQml(chatPage.currentFriendName, model.content);
+                                                    } else {
+                                                        console.log("▶️ [QML] 点击恢复发送文件:", model.content);
+                                                        cppBridge.resumeUploadFromQml(chatPage.currentFriendName, model.content);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    // 🎯【取消发送按钮】
+                                    Rectangle {
+                                        width: 55; height: 22
+                                        radius: 11
+                                        color: cancelBtnArea.containsMouse ? "#C0392B" : "#E74C3C"
+
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: "Cancel"
+                                            color: "#FFFFFF"
+                                            font.family: "Microsoft YaHei"
+                                            font.pixelSize: 10
+                                            font.bold: true
+                                        }
+
+                                        MouseArea {
+                                            id: cancelBtnArea
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                console.log("❌ [QML] 取消文件发送:", model.content);
+                                                if (typeof cppBridge !== 'undefined') {
+                                                    cppBridge.cancelUploadFromQml(chatPage.currentFriendName, model.content);
+                                                }
+                                                // 从界面列表项中移除该传输卡片
+                                                chatHistoryModel.remove(index);
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // 底层：进度条
+                                ProgressBar {
+                                    id: uploadProgressBar
+                                    width: parent.width
+                                    height: 4
+                                    from: 0; to: 100
+                                    value: model.progress !== undefined ? model.progress : 0
+                                    visible: !model.isDone
+
+                                    background: Rectangle { radius: 2; color: "#E0E0E0" }
+                                    contentItem: Item {
+                                        Rectangle {
+                                            width: uploadProgressBar.visualPosition * parent.width
+                                            height: parent.height; radius: 2
+                                            color: model.isPaused ? "#E67E22" : "#2ECC71" // 暂停时进度条呈现橙色
+                                        }
                                     }
                                 }
                             }
 
+                            // 对方发送的文件允许点击进行下载
                             MouseArea {
                                 anchors.fill: parent
+                                enabled: !chatItemRow.isMe && model.isDone // 仅对端已完成的文件允许点击触发下载
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: {
                                     if (model.fileUrl && typeof cppBridge !== 'undefined') {
@@ -522,7 +620,6 @@ Rectangle {
                                 }
                             }
                         }
-                    }
 
                     Label {
                         id: timeLabel
@@ -699,15 +796,17 @@ Rectangle {
                             chatHistoryModel.append({
                                 "uniqueId": "",
                                 "msgId": 0,
-                                "status": 0, // 发送/上传中
+                                "status": 0, // 0 = 发送/上传中
                                 "sender": "me",
                                 "type": "file",
                                 "content": chatPage.pendingFileName,
+                                "filePath": chatPage.pendingFilePath, // 🎯 记录本地路径，方便暂停恢复使用
                                 "fileSize": "Preparing...",
                                 "fileUrl": "",
                                 "timeStr": currentTime,
                                 "progress": 0,
-                                "isDone": false
+                                "isDone": false,
+                                "isPaused": false // 🎯 新增：初始状态为未暂停
                             });
 
                             if (typeof cppBridge !== 'undefined') {

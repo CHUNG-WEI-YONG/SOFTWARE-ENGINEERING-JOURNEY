@@ -676,11 +676,146 @@ CMakeFiles/qtui.dir/applyfriendlist.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/applyfriendlist.cpp.s"
 	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\applyfriendlist.cpp -o CMakeFiles\qtui.dir\applyfriendlist.cpp.s
 
+CMakeFiles/qtui.dir/findfaileddialog.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/findfaileddialog.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/findfaileddialog.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/findfaileddialog.cpp
+CMakeFiles/qtui.dir/findfaileddialog.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building CXX object CMakeFiles/qtui.dir/findfaileddialog.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/findfaileddialog.cpp.obj -MF CMakeFiles\qtui.dir\findfaileddialog.cpp.obj.d -o CMakeFiles\qtui.dir\findfaileddialog.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\findfaileddialog.cpp
+
+CMakeFiles/qtui.dir/findfaileddialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/findfaileddialog.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\findfaileddialog.cpp > CMakeFiles\qtui.dir\findfaileddialog.cpp.i
+
+CMakeFiles/qtui.dir/findfaileddialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/findfaileddialog.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\findfaileddialog.cpp -o CMakeFiles\qtui.dir\findfaileddialog.cpp.s
+
+CMakeFiles/qtui.dir/handler_func.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/handler_func.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/handler_func.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/handler_func.cpp
+CMakeFiles/qtui.dir/handler_func.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Building CXX object CMakeFiles/qtui.dir/handler_func.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/handler_func.cpp.obj -MF CMakeFiles\qtui.dir\handler_func.cpp.obj.d -o CMakeFiles\qtui.dir\handler_func.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\handler_func.cpp
+
+CMakeFiles/qtui.dir/handler_func.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/handler_func.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\handler_func.cpp > CMakeFiles\qtui.dir\handler_func.cpp.i
+
+CMakeFiles/qtui.dir/handler_func.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/handler_func.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\handler_func.cpp -o CMakeFiles\qtui.dir\handler_func.cpp.s
+
+CMakeFiles/qtui.dir/authfriend.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/authfriend.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/authfriend.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/authfriend.cpp
+CMakeFiles/qtui.dir/authfriend.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_40) "Building CXX object CMakeFiles/qtui.dir/authfriend.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/authfriend.cpp.obj -MF CMakeFiles\qtui.dir\authfriend.cpp.obj.d -o CMakeFiles\qtui.dir\authfriend.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\authfriend.cpp
+
+CMakeFiles/qtui.dir/authfriend.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/authfriend.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\authfriend.cpp > CMakeFiles\qtui.dir\authfriend.cpp.i
+
+CMakeFiles/qtui.dir/authfriend.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/authfriend.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\authfriend.cpp -o CMakeFiles\qtui.dir\authfriend.cpp.s
+
+CMakeFiles/qtui.dir/friendinfopage.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/friendinfopage.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/friendinfopage.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/friendinfopage.cpp
+CMakeFiles/qtui.dir/friendinfopage.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_41) "Building CXX object CMakeFiles/qtui.dir/friendinfopage.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/friendinfopage.cpp.obj -MF CMakeFiles\qtui.dir\friendinfopage.cpp.obj.d -o CMakeFiles\qtui.dir\friendinfopage.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\friendinfopage.cpp
+
+CMakeFiles/qtui.dir/friendinfopage.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/friendinfopage.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\friendinfopage.cpp > CMakeFiles\qtui.dir\friendinfopage.cpp.i
+
+CMakeFiles/qtui.dir/friendinfopage.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/friendinfopage.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\friendinfopage.cpp -o CMakeFiles\qtui.dir\friendinfopage.cpp.s
+
+CMakeFiles/qtui.dir/fileuploader.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/fileuploader.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/fileuploader.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/fileuploader.cpp
+CMakeFiles/qtui.dir/fileuploader.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_42) "Building CXX object CMakeFiles/qtui.dir/fileuploader.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/fileuploader.cpp.obj -MF CMakeFiles\qtui.dir\fileuploader.cpp.obj.d -o CMakeFiles\qtui.dir\fileuploader.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\fileuploader.cpp
+
+CMakeFiles/qtui.dir/fileuploader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/fileuploader.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\fileuploader.cpp > CMakeFiles\qtui.dir\fileuploader.cpp.i
+
+CMakeFiles/qtui.dir/fileuploader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/fileuploader.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\fileuploader.cpp -o CMakeFiles\qtui.dir\fileuploader.cpp.s
+
+CMakeFiles/qtui.dir/filedownloader.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/filedownloader.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/filedownloader.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/filedownloader.cpp
+CMakeFiles/qtui.dir/filedownloader.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_43) "Building CXX object CMakeFiles/qtui.dir/filedownloader.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/filedownloader.cpp.obj -MF CMakeFiles\qtui.dir\filedownloader.cpp.obj.d -o CMakeFiles\qtui.dir\filedownloader.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\filedownloader.cpp
+
+CMakeFiles/qtui.dir/filedownloader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/filedownloader.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\filedownloader.cpp > CMakeFiles\qtui.dir\filedownloader.cpp.i
+
+CMakeFiles/qtui.dir/filedownloader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/filedownloader.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\filedownloader.cpp -o CMakeFiles\qtui.dir\filedownloader.cpp.s
+
+CMakeFiles/qtui.dir/userinfopage.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/userinfopage.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/userinfopage.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/userinfopage.cpp
+CMakeFiles/qtui.dir/userinfopage.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_44) "Building CXX object CMakeFiles/qtui.dir/userinfopage.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/userinfopage.cpp.obj -MF CMakeFiles\qtui.dir\userinfopage.cpp.obj.d -o CMakeFiles\qtui.dir\userinfopage.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\userinfopage.cpp
+
+CMakeFiles/qtui.dir/userinfopage.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/userinfopage.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\userinfopage.cpp > CMakeFiles\qtui.dir\userinfopage.cpp.i
+
+CMakeFiles/qtui.dir/userinfopage.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/userinfopage.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\userinfopage.cpp -o CMakeFiles\qtui.dir\userinfopage.cpp.s
+
+CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/imagecropperdialog.cpp
+CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_45) "Building CXX object CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj -MF CMakeFiles\qtui.dir\imagecropperdialog.cpp.obj.d -o CMakeFiles\qtui.dir\imagecropperdialog.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\imagecropperdialog.cpp
+
+CMakeFiles/qtui.dir/imagecropperdialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/imagecropperdialog.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\imagecropperdialog.cpp > CMakeFiles\qtui.dir\imagecropperdialog.cpp.i
+
+CMakeFiles/qtui.dir/imagecropperdialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/imagecropperdialog.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\imagecropperdialog.cpp -o CMakeFiles\qtui.dir\imagecropperdialog.cpp.s
+
+CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj: CMakeFiles/qtui.dir/flags.make
+CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
+CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj: C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/imagecropperlabel.cpp
+CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_46) "Building CXX object CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj -MF CMakeFiles\qtui.dir\imagecropperlabel.cpp.obj.d -o CMakeFiles\qtui.dir\imagecropperlabel.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\imagecropperlabel.cpp
+
+CMakeFiles/qtui.dir/imagecropperlabel.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/qtui.dir/imagecropperlabel.cpp.i"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\imagecropperlabel.cpp > CMakeFiles\qtui.dir\imagecropperlabel.cpp.i
+
+CMakeFiles/qtui.dir/imagecropperlabel.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/qtui.dir/imagecropperlabel.cpp.s"
+	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\ASUSTUF\Desktop\SE_JOURNEY\full-stack-project\cpp_project\WhatsApp_like_app\qtui\imagecropperlabel.cpp -o CMakeFiles\qtui.dir\imagecropperlabel.cpp.s
+
 CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj: CMakeFiles/qtui.dir/flags.make
 CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj: CMakeFiles/qtui.dir/includes_CXX.rsp
 CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj: qtui_autogen/EWIEGA46WW/qrc_resources.cpp
 CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj: CMakeFiles/qtui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building CXX object CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_47) "Building CXX object CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj"
 	C:\msys64\mingw64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj -MF CMakeFiles\qtui.dir\qtui_autogen\EWIEGA46WW\qrc_resources.cpp.obj.d -o CMakeFiles\qtui.dir\qtui_autogen\EWIEGA46WW\qrc_resources.cpp.obj -c C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\qtui_autogen\EWIEGA46WW\qrc_resources.cpp
 
 CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.i: cmake_force
@@ -729,6 +864,15 @@ qtui_OBJECTS = \
 "CMakeFiles/qtui.dir/applyfriendpage.cpp.obj" \
 "CMakeFiles/qtui.dir/applyfrienditem.cpp.obj" \
 "CMakeFiles/qtui.dir/applyfriendlist.cpp.obj" \
+"CMakeFiles/qtui.dir/findfaileddialog.cpp.obj" \
+"CMakeFiles/qtui.dir/handler_func.cpp.obj" \
+"CMakeFiles/qtui.dir/authfriend.cpp.obj" \
+"CMakeFiles/qtui.dir/friendinfopage.cpp.obj" \
+"CMakeFiles/qtui.dir/fileuploader.cpp.obj" \
+"CMakeFiles/qtui.dir/filedownloader.cpp.obj" \
+"CMakeFiles/qtui.dir/userinfopage.cpp.obj" \
+"CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj" \
+"CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj" \
 "CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj"
 
 # External object files for target qtui
@@ -770,6 +914,15 @@ qtui.exe: CMakeFiles/qtui.dir/grouptipitem.cpp.obj
 qtui.exe: CMakeFiles/qtui.dir/applyfriendpage.cpp.obj
 qtui.exe: CMakeFiles/qtui.dir/applyfrienditem.cpp.obj
 qtui.exe: CMakeFiles/qtui.dir/applyfriendlist.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/findfaileddialog.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/handler_func.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/authfriend.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/friendinfopage.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/fileuploader.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/filedownloader.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/userinfopage.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj
+qtui.exe: CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj
 qtui.exe: CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj
 qtui.exe: CMakeFiles/qtui.dir/build.make
 qtui.exe: C:/Qt/6.11.1/mingw_64/lib/libQt6QuickWidgets.a
@@ -785,7 +938,7 @@ qtui.exe: qtui.exe.manifest
 qtui.exe: CMakeFiles/qtui.dir/linkLibs.rsp
 qtui.exe: CMakeFiles/qtui.dir/objects1.rsp
 qtui.exe: CMakeFiles/qtui.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Linking CXX executable qtui.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\ASUSTUF\Desktop\SE_JOURNEY\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_48) "Linking CXX executable qtui.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\qtui.dir\link.txt --verbose=$(VERBOSE)
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold "📡 [CMake] 正在执行全自动资产拷贝: config.ini -> 输出 bin 目录"
 	C:\Qt\Tools\CMake_64\bin\cmake.exe -E copy_if_different C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/config.ini C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build/config.ini

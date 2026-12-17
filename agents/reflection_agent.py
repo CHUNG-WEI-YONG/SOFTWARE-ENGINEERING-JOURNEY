@@ -1,4 +1,4 @@
-from AiClient import AgentsLLM
+from ResearchAgent.agent.AiClient import AgentsLLM
 
 INITIAL_PROMPT_TEMPLATE = """
 你是一位资深的Python程序员。请根据以下要求，编写一个Python函数。

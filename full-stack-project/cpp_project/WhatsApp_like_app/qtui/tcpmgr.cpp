@@ -4,48 +4,52 @@
 #include <QJsonDocument>
 #include "userdata.h"
 #include <QJsonArray>
+#include <QThread>
 
 
 TcpMgr::TcpMgr() {
-    connect(&_socket,&QTcpSocket::connected,this,[this](){
-        emit this->sig_con_success(true);
-    });
-    connect(&_socket,&QTcpSocket::readyRead,[&](){
-        _buffer.append(_socket.readAll());
-        QDataStream stream(&_buffer,QIODevice::ReadOnly);
-        stream.setVersion(QDataStream::Qt_5_0);
-        forever{
-            if(!_b_recv_pending){
-                if(_buffer.size()<static_cast<int>(sizeof(quint16)*2)){
-                    return;
-                }
-                stream>>_message_id>>_message_len;
-                _buffer=_buffer.mid(static_cast<int>(sizeof(quint16)*2));
-                qDebug()<<"Message id is "<<_message_id<<" .Length is "<<_message_len;
-            }
-
-            if(_buffer.size()<_message_len){
-                _b_recv_pending=true;
-                return;
-            }
-            _b_recv_pending=false;
-            QByteArray message=_buffer.mid(0,_message_len);
-            qDebug()<<"Receive message body is "<<message;
-            _buffer=_buffer.mid(_message_len);
-            HandleMessage(ReqId(_message_id),_message_len,message);
-        }
-    });
-
-    QObject::connect(&_socket, QOverload<QAbstractSocket::SocketError>::of(&QTcpSocket::errorOccurred), [&](QAbstractSocket::SocketError socketError) {
-           Q_UNUSED(socketError)
-          qDebug() << "Socket Error:" << _socket.errorString();
-        });
-
-    connect(&_socket , &QTcpSocket::disconnected,[this](){
-        qDebug()<<"Socket disconnected";
-    });
-    connect(this,&TcpMgr::sig_send_data,this,&TcpMgr::slot_send_data);
+    RegisterMetaType();
     initHandlers();
+    //slot_init();
+    // connect(&_socket,&QTcpSocket::connected,this,[this](){
+    //     emit this->sig_con_success(true);
+    // });
+    // connect(&_socket,&QTcpSocket::readyRead,[&](){
+    //     _buffer.append(_socket.readAll());
+    //     QDataStream stream(&_buffer,QIODevice::ReadOnly);
+    //     stream.setVersion(QDataStream::Qt_5_0);
+    //     forever{
+    //         if(!_b_recv_pending){
+    //             if(_buffer.size()<static_cast<int>(sizeof(quint16)*2)){
+    //                 return;
+    //             }
+    //             stream>>_message_id>>_message_len;
+    //             _buffer=_buffer.mid(static_cast<int>(sizeof(quint16)*2));
+    //             qDebug()<<"Message id is "<<_message_id<<" .Length is "<<_message_len;
+    //         }
+
+    //         if(_buffer.size()<_message_len){
+    //             _b_recv_pending=true;
+    //             return;
+    //         }
+    //         _b_recv_pending=false;
+    //         QByteArray message=_buffer.mid(0,_message_len);
+    //         qDebug()<<"Receive message body is "<<message;
+    //         _buffer=_buffer.mid(_message_len);
+    //         HandleMessage(ReqId(_message_id),_message_len,message);
+    //     }
+    // });
+
+    // QObject::connect(&_socket, QOverload<QAbstractSocket::SocketError>::of(&QTcpSocket::errorOccurred), [&](QAbstractSocket::SocketError socketError) {
+    //        Q_UNUSED(socketError)
+    //       qDebug() << "Socket Error:" << _socket.errorString();
+    //     });
+
+    // connect(&_socket , &QTcpSocket::disconnected,[this](){
+    //     qDebug()<<"Socket disconnected";
+    // });
+    // connect(this,&TcpMgr::sig_send_data,this,&TcpMgr::slot_send_data);
+    // initHandlers();
 
 }
 
@@ -458,7 +462,7 @@ void TcpMgr::initHandlers()
 
         if(static_cast<ErrorCode>(error)!=ErrorCode::SUCCESS){
             qDebug()<<"Error message Get";
-            emit sig_text_chat_msg_fail(unique_id);
+            emit sig_text_chat_msg_fail(uniqueID);
             return;
         }
 
@@ -762,9 +766,54 @@ void TcpMgr::HandleMessage(ReqId id, int len, QByteArray data)
 
 }
 
+void TcpMgr::RegisterMetaType()
+{
+    qRegisterMetaType<ReqId>("ReqId");
+    qRegisterMetaType<Serverinfo>("Serverinfo");
+    qRegisterMetaType<FileToken>("FileToken");
+    qRegisterMetaType<ChatThreadInfo>("ChatThreadInfo");
+    qRegisterMetaType<SearchInfo>("SearchInfo");
+    qRegisterMetaType<AuthInfo>("AuthInfo");
+    qRegisterMetaType<AuthRsp>("AuthRsp");
+    qRegisterMetaType<FriendInfo>("FriendInfo");
+    qRegisterMetaType<UserInfo>("UserInfo");
+    qRegisterMetaType<AddFriendApply>("AddFriendApply");
+    qRegisterMetaType<ApplyInfo>("ApplyInfo");
+
+    // ----------------------------------------------------
+    // 2. std::shared_ptr 智能指针注册 (跨线程安全传输)
+    // ----------------------------------------------------
+    qRegisterMetaType<std::shared_ptr<SearchInfo>>("std::shared_ptr<SearchInfo>");
+    qRegisterMetaType<std::shared_ptr<AuthInfo>>("std::shared_ptr<AuthInfo>");
+    qRegisterMetaType<std::shared_ptr<AuthRsp>>("std::shared_ptr<AuthRsp>");
+    qRegisterMetaType<std::shared_ptr<FriendInfo>>("std::shared_ptr<FriendInfo>");
+    qRegisterMetaType<std::shared_ptr<UserInfo>>("std::shared_ptr<UserInfo>");
+    qRegisterMetaType<std::shared_ptr<AddFriendApply>>("std::shared_ptr<AddFriendApply>");
+    qRegisterMetaType<std::shared_ptr<ApplyInfo>>("std::shared_ptr<ApplyInfo>");
+
+    // 消息基类与派生类指针
+    qRegisterMetaType<std::shared_ptr<ChatDataBase>>("std::shared_ptr<ChatDataBase>");
+    qRegisterMetaType<std::shared_ptr<TextChatData>>("std::shared_ptr<TextChatData>");
+    qRegisterMetaType<std::shared_ptr<FileChatData>>("std::shared_ptr<FileChatData>");
+    qRegisterMetaType<std::shared_ptr<ChatThreadData>>("std::shared_ptr<ChatThreadData>");
+
+    // ----------------------------------------------------
+    // 3. 容器类型注册 (批量消息/列表拉取)
+    // ----------------------------------------------------
+    qRegisterMetaType<std::vector<std::shared_ptr<TextChatData>>>("std::vector<std::shared_ptr<TextChatData>>");
+    qRegisterMetaType<std::vector<std::shared_ptr<ChatThreadInfo>>>("std::vector<std::shared_ptr<ChatThreadInfo>>");
+    qRegisterMetaType<std::vector<std::shared_ptr<ChatDataBase>>>("std::vector<std::shared_ptr<ChatDataBase>>");
+}
+
 void TcpMgr::CloseConnection()
 {
-    _socket.disconnectFromHost();
+    if (_socket) {
+        if (_socket->isOpen()) {
+            _socket->close();
+        }
+        _socket->deleteLater();
+        _socket = nullptr;
+    }
 
 }
 
@@ -773,33 +822,173 @@ std::vector<std::shared_ptr<ApplyInfo> > TcpMgr::GetApplyList()
     return _apply_list;
 }
 
-void TcpMgr::slot_tcp_connect(Serverinfo si)
-{
-    _host=si.host;
-    _port=static_cast<uint16_t>(si.port.toUInt());
-    _socket.connectToHost(si.host,_port);
+void TcpMgr::slot_tcp_connect(Serverinfo si) {
+    _host = si.host;
+    _port = static_cast<uint16_t>(si.port.toUInt());
+
+    if (_socket) {
+        if (_socket->state() == QAbstractSocket::ConnectedState) {
+            _socket->disconnectFromHost();
+        }
+        _socket->connectToHost(_host, _port);
+    }
 }
 
+void TcpMgr::slot_send_data(ReqId Reqid, QByteArray databytes) {
+    if (!_socket || _socket->state() != QAbstractSocket::ConnectedState) {
+        qWarning() << "Socket is null or not connected, data packet dropped!";
+        return;
+    }
 
-void TcpMgr::slot_send_data(ReqId Reqid, QByteArray databytes)
-{
     quint16 id = static_cast<quint16>(Reqid);
-
-    quint16 len=static_cast<quint16>(databytes.size());
+    quint16 len = static_cast<quint16>(databytes.size());
 
     QByteArray block;
-    QDataStream out(&block,QIODevice::WriteOnly);
+    QDataStream out(&block, QIODevice::WriteOnly);
+    out.setByteOrder(QDataStream::BigEndian);
 
-    out.setByteOrder((QDataStream::BigEndian));
 
-    out<<id<<len;
+    out << id << len;
     block.append(databytes);
-    qDebug()<<"slot send data done";
-    _socket.write(block);
+
+    if(_sending){
+        _send_queue.enqueue(block);
+        return;
+    }
+
+    _current_block=block;
+    _bytes_sent=0;
+    _sending=true;
+
+    qint64 written=_socket->write(block);
+    qDebug() << "TcpMgr send data size:" << _current_block.size()
+             << ", initial write() returned:" << written;
 }
 
 TcpMgr::~TcpMgr(){
     qDebug()<<"TCPMGR destruct";
 }
 
+void TcpMgr::slot_init()
+{
+    // 必须在 slot_init (子线程中) 创建 QTcpSocket，确保 Socket 的 owner 是子线程！
+    if (!_socket) {
+        _socket = new QTcpSocket(this);
 
+        connect(_socket, &QTcpSocket::readyRead, this, &TcpMgr::slot_ready_read);
+        connect(_socket, &QTcpSocket::disconnected, this, &TcpMgr::slot_disconnected);
+
+        connect(_socket,&QTcpSocket::bytesWritten,this,&TcpMgr::slot_byte_written);
+        connect(_socket, &QTcpSocket::connected, this, [this]() {
+            qDebug() << "TCP Server Connected successfully in thread:" << QThread::currentThread();
+            emit sig_con_success(true);
+        });
+    }
+}
+
+void TcpMgr::slot_ready_read() {
+    if (!_socket) return;
+
+    // 1. 读取所有已有字节追加到本地缓冲区
+    _buffer.append(_socket->readAll());
+
+    // 2. 循环拆包处理粘包
+    while (true) {
+        // (1) 若不在等待半包状态，尝试解析 4 字节的包头 (ReqId + Length)
+        if (!_b_recv_pending) {
+            if (_buffer.size() < static_cast<int>(sizeof(quint16) * 2)) {
+                return; // 字节不足以组成包头，退出等待下一次 readyRead
+            }
+
+            QDataStream stream(&_buffer, QIODevice::ReadOnly);
+            stream.setByteOrder(QDataStream::BigEndian);
+
+            // 读取包头信息
+            stream >> _message_id >> _message_len;
+
+            // 切除已被读取的 4 字节包头
+            _buffer = _buffer.mid(static_cast<int>(sizeof(quint16) * 2));
+        }
+
+        // (2) 检查剩余缓冲区是否足够容纳完整的包体 Body
+        if (_buffer.size() < _message_len) {
+            _b_recv_pending = true; // 标记处于等待剩余 Body 数据的半包状态
+            return;
+        }
+
+        // (3) 已成功收集到完整包体，恢复标志并提取 Body
+        _b_recv_pending = false;
+        QByteArray message = _buffer.left(_message_len);
+
+        // 剪掉已提取的 Body 字节
+        _buffer = _buffer.mid(_message_len);
+
+        // (4) 派发数据包给业务 Handler 响应
+        HandleMessage(static_cast<ReqId>(_message_id), _message_len, message);
+    }
+}
+
+void TcpMgr::slot_disconnected() {
+    qWarning() << "TCP Server disconnected from thread:" << QThread::currentThread();
+
+    // 清空未处理完的缓冲区与半包标志
+    _buffer.clear();
+    _b_recv_pending = false;
+
+    _send_queue.clear();
+    _sending=false;
+    _bytes_sent=0;
+    _current_block.clear();
+
+    // 发射断线信号，让 UI 线程弹窗或切回登录页面
+    emit sig_offline(tr("Connection with server was lost."));
+}
+
+void TcpMgr::slot_byte_written(qint64 bytes)
+{
+    if(!_sending)return;
+
+    _bytes_sent+=bytes;
+
+    if(_bytes_sent< _current_block.size()){
+        qint64 written=_socket->write(_current_block.mid(_bytes_sent));\
+            return;
+    }
+
+    if(!_send_queue.isEmpty()){
+        _current_block=_send_queue.dequeue();
+        _bytes_sent=0;
+        _sending=true;
+        _socket->write(_current_block);
+    }
+    else{
+        _current_block.clear();
+        _bytes_sent=0;
+        _sending=false;
+    }
+
+
+}
+
+TcpThread::TcpThread()
+{
+    _tcp_thread=new QThread();
+    auto tcp_mgr = TcpMgr::getInstance();
+
+    // 2. 将 Worker 移入工作线程
+    tcp_mgr->moveToThread(_tcp_thread);
+
+    // 3. 线程启动时，在子线程中触发 TcpMgr 的初始化 (如 connectToHost, 创建 QTcpSocket)
+    QObject::connect(_tcp_thread, &QThread::started, tcp_mgr.get(), &TcpMgr::slot_init);
+
+    // 4. 线程结束时，自动优雅清理资源
+    QObject::connect(_tcp_thread, &QThread::finished, _tcp_thread, &QObject::deleteLater);
+
+    // 5. 启动事件循环
+    _tcp_thread->start();
+}
+
+TcpThread::~TcpThread(){
+    _tcp_thread->quit();
+    _tcp_thread->wait();
+}

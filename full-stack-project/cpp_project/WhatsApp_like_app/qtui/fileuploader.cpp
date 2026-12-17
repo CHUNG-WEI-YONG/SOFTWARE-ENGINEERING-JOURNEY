@@ -22,19 +22,38 @@ void FileUploader::startUpload()
     qDebug()<<"Current run on thread of "<<QThread::currentThread();
     _file.setFileName((_filePath));
     if(!_file.open(QIODevice::ReadOnly)){
-        return sig_finished(false,QString("Error in opening : %1").arg(_filePath));
+        emit sig_finished(false,QString("Error in opening : %1").arg(_filePath));
+        return;
     }
 
     _total_bytes=_file.size();
 
+    if(!_file.seek(_file_sent_bytes)){
+        emit sig_finished(false,QString("Error in resuming sending:%1").arg(_filePath));
+        return;
+    }
+    cleanupSoc();
     _socket=new QTcpSocket(this);
     connect(_socket, &QTcpSocket::connected, this, &FileUploader::onConnected);
     connect(_socket, &QTcpSocket::bytesWritten, this, &FileUploader::onBytesWritten);
     connect(_socket, &QTcpSocket::errorOccurred, this, &FileUploader::onError);
+
+    _handshake_sent=false;
     _socket->connectToHost(_tokenInfo.host,_tokenInfo.port);
 
 
 
+
+}
+
+void FileUploader::pause()
+{
+    if(!is_paused||!_socket)return;
+    if(is_paused){
+        is_paused=false;
+        qDebug()<<"The file pause";
+    }
+    cleanupSoc();
 }
 
 void FileUploader::onConnected()
@@ -77,6 +96,7 @@ void FileUploader::onBytesWritten(qint64 bytes)
 
 void FileUploader::onError(QAbstractSocket::SocketError socketError)
 {
+    if(is_paused)return;
     Q_UNUSED(socketError);
     QString errStr = _socket ? _socket->errorString() : "Unknown socket error";
     qWarning() << "[FileUploader] Socket error:" << errStr;
@@ -87,7 +107,9 @@ void FileUploader::onError(QAbstractSocket::SocketError socketError)
 
 void FileUploader::sendHandshake()
 {
-    QByteArray data=_tokenInfo.toJsonString().toUtf8();
+    QJsonObject json=_tokenInfo.toJsonObject();
+    json["offset"]=_file_sent_bytes;
+    QByteArray data = QJsonDocument(json).toJson(QJsonDocument::Compact);
     quint16 id=ID_FILE_UPLOAD_REQ;
     quint16 len=static_cast<quint16>(data.size());
 
@@ -101,20 +123,20 @@ void FileUploader::sendHandshake()
     _handshake_len=block.size();
     _socket->write(block);
     _handshake_sent=true;
-    sendNextChunk();
+    //sendNextChunk();
 
 }
 
 void FileUploader::sendNextChunk()
 {
-    if(!_file.isOpen()||!_file.atEnd()||!_file_sent_bytes>=_total_bytes){
+    if(!_file.isOpen()||_file.atEnd()||!_file_sent_bytes>=_total_bytes){
         return;
     }
     QByteArray chunk=_file.read(CHUNK_SIZE);
     if(!chunk.isEmpty()){
         _socket->write(chunk);
-        _file_sent_bytes+=CHUNK_SIZE;
     }
+
 }
 
 void FileUploader::cleanup()
@@ -129,6 +151,16 @@ void FileUploader::cleanup()
     }
 
 
+}
+
+void FileUploader::cleanupSoc()
+{
+    if(_socket){
+        _socket->disconnect();
+        _socket->abort();
+        _socket->deleteLater();
+        _socket=nullptr;
+    }
 }
 
 

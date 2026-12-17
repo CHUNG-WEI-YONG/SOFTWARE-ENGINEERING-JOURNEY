@@ -2,5 +2,7 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/agents/ResearchAgent" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/full-stack-project/django-project/blog_website" vcs="Git" />
   </component>
 </project>

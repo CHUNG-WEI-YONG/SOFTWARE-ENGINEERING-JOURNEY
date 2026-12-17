@@ -332,6 +332,30 @@ applyfriendpage.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/applyfriendpage.cpp.s
 .PHONY : applyfriendpage.cpp.s
 
+authfriend.obj: authfriend.cpp.obj
+.PHONY : authfriend.obj
+
+# target to build an object file
+authfriend.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/authfriend.cpp.obj
+.PHONY : authfriend.cpp.obj
+
+authfriend.i: authfriend.cpp.i
+.PHONY : authfriend.i
+
+# target to preprocess a source file
+authfriend.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/authfriend.cpp.i
+.PHONY : authfriend.cpp.i
+
+authfriend.s: authfriend.cpp.s
+.PHONY : authfriend.s
+
+# target to generate assembly for a file
+authfriend.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/authfriend.cpp.s
+.PHONY : authfriend.cpp.s
+
 chatbridge.obj: chatbridge.cpp.obj
 .PHONY : chatbridge.obj
 
@@ -596,6 +620,78 @@ customizeedit.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/customizeedit.cpp.s
 .PHONY : customizeedit.cpp.s
 
+filedownloader.obj: filedownloader.cpp.obj
+.PHONY : filedownloader.obj
+
+# target to build an object file
+filedownloader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/filedownloader.cpp.obj
+.PHONY : filedownloader.cpp.obj
+
+filedownloader.i: filedownloader.cpp.i
+.PHONY : filedownloader.i
+
+# target to preprocess a source file
+filedownloader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/filedownloader.cpp.i
+.PHONY : filedownloader.cpp.i
+
+filedownloader.s: filedownloader.cpp.s
+.PHONY : filedownloader.s
+
+# target to generate assembly for a file
+filedownloader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/filedownloader.cpp.s
+.PHONY : filedownloader.cpp.s
+
+fileuploader.obj: fileuploader.cpp.obj
+.PHONY : fileuploader.obj
+
+# target to build an object file
+fileuploader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/fileuploader.cpp.obj
+.PHONY : fileuploader.cpp.obj
+
+fileuploader.i: fileuploader.cpp.i
+.PHONY : fileuploader.i
+
+# target to preprocess a source file
+fileuploader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/fileuploader.cpp.i
+.PHONY : fileuploader.cpp.i
+
+fileuploader.s: fileuploader.cpp.s
+.PHONY : fileuploader.s
+
+# target to generate assembly for a file
+fileuploader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/fileuploader.cpp.s
+.PHONY : fileuploader.cpp.s
+
+findfaileddialog.obj: findfaileddialog.cpp.obj
+.PHONY : findfaileddialog.obj
+
+# target to build an object file
+findfaileddialog.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/findfaileddialog.cpp.obj
+.PHONY : findfaileddialog.cpp.obj
+
+findfaileddialog.i: findfaileddialog.cpp.i
+.PHONY : findfaileddialog.i
+
+# target to preprocess a source file
+findfaileddialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/findfaileddialog.cpp.i
+.PHONY : findfaileddialog.cpp.i
+
+findfaileddialog.s: findfaileddialog.cpp.s
+.PHONY : findfaileddialog.s
+
+# target to generate assembly for a file
+findfaileddialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/findfaileddialog.cpp.s
+.PHONY : findfaileddialog.cpp.s
+
 findsuccessdialog.obj: findsuccessdialog.cpp.obj
 .PHONY : findsuccessdialog.obj
 
@@ -619,6 +715,30 @@ findsuccessdialog.s: findsuccessdialog.cpp.s
 findsuccessdialog.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/findsuccessdialog.cpp.s
 .PHONY : findsuccessdialog.cpp.s
+
+friendinfopage.obj: friendinfopage.cpp.obj
+.PHONY : friendinfopage.obj
+
+# target to build an object file
+friendinfopage.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/friendinfopage.cpp.obj
+.PHONY : friendinfopage.cpp.obj
+
+friendinfopage.i: friendinfopage.cpp.i
+.PHONY : friendinfopage.i
+
+# target to preprocess a source file
+friendinfopage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/friendinfopage.cpp.i
+.PHONY : friendinfopage.cpp.i
+
+friendinfopage.s: friendinfopage.cpp.s
+.PHONY : friendinfopage.s
+
+# target to generate assembly for a file
+friendinfopage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/friendinfopage.cpp.s
+.PHONY : friendinfopage.cpp.s
 
 friendlabel.obj: friendlabel.cpp.obj
 .PHONY : friendlabel.obj
@@ -692,6 +812,30 @@ grouptipitem.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/grouptipitem.cpp.s
 .PHONY : grouptipitem.cpp.s
 
+handler_func.obj: handler_func.cpp.obj
+.PHONY : handler_func.obj
+
+# target to build an object file
+handler_func.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/handler_func.cpp.obj
+.PHONY : handler_func.cpp.obj
+
+handler_func.i: handler_func.cpp.i
+.PHONY : handler_func.i
+
+# target to preprocess a source file
+handler_func.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/handler_func.cpp.i
+.PHONY : handler_func.cpp.i
+
+handler_func.s: handler_func.cpp.s
+.PHONY : handler_func.s
+
+# target to generate assembly for a file
+handler_func.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/handler_func.cpp.s
+.PHONY : handler_func.cpp.s
+
 httpmgr.obj: httpmgr.cpp.obj
 .PHONY : httpmgr.obj
 
@@ -715,6 +859,54 @@ httpmgr.s: httpmgr.cpp.s
 httpmgr.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/httpmgr.cpp.s
 .PHONY : httpmgr.cpp.s
+
+imagecropperdialog.obj: imagecropperdialog.cpp.obj
+.PHONY : imagecropperdialog.obj
+
+# target to build an object file
+imagecropperdialog.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj
+.PHONY : imagecropperdialog.cpp.obj
+
+imagecropperdialog.i: imagecropperdialog.cpp.i
+.PHONY : imagecropperdialog.i
+
+# target to preprocess a source file
+imagecropperdialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/imagecropperdialog.cpp.i
+.PHONY : imagecropperdialog.cpp.i
+
+imagecropperdialog.s: imagecropperdialog.cpp.s
+.PHONY : imagecropperdialog.s
+
+# target to generate assembly for a file
+imagecropperdialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/imagecropperdialog.cpp.s
+.PHONY : imagecropperdialog.cpp.s
+
+imagecropperlabel.obj: imagecropperlabel.cpp.obj
+.PHONY : imagecropperlabel.obj
+
+# target to build an object file
+imagecropperlabel.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj
+.PHONY : imagecropperlabel.cpp.obj
+
+imagecropperlabel.i: imagecropperlabel.cpp.i
+.PHONY : imagecropperlabel.i
+
+# target to preprocess a source file
+imagecropperlabel.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/imagecropperlabel.cpp.i
+.PHONY : imagecropperlabel.cpp.i
+
+imagecropperlabel.s: imagecropperlabel.cpp.s
+.PHONY : imagecropperlabel.s
+
+# target to generate assembly for a file
+imagecropperlabel.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/imagecropperlabel.cpp.s
+.PHONY : imagecropperlabel.cpp.s
 
 listitembase.obj: listitembase.cpp.obj
 .PHONY : listitembase.obj
@@ -1076,6 +1268,30 @@ userdata.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/userdata.cpp.s
 .PHONY : userdata.cpp.s
 
+userinfopage.obj: userinfopage.cpp.obj
+.PHONY : userinfopage.obj
+
+# target to build an object file
+userinfopage.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/userinfopage.cpp.obj
+.PHONY : userinfopage.cpp.obj
+
+userinfopage.i: userinfopage.cpp.i
+.PHONY : userinfopage.i
+
+# target to preprocess a source file
+userinfopage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/userinfopage.cpp.i
+.PHONY : userinfopage.cpp.i
+
+userinfopage.s: userinfopage.cpp.s
+.PHONY : userinfopage.s
+
+# target to generate assembly for a file
+userinfopage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\qtui.dir\build.make CMakeFiles/qtui.dir/userinfopage.cpp.s
+.PHONY : userinfopage.cpp.s
+
 usermgr.obj: usermgr.cpp.obj
 .PHONY : usermgr.obj
 
@@ -1131,6 +1347,9 @@ help:
 	@echo ... applyfriendpage.obj
 	@echo ... applyfriendpage.i
 	@echo ... applyfriendpage.s
+	@echo ... authfriend.obj
+	@echo ... authfriend.i
+	@echo ... authfriend.s
 	@echo ... chatbridge.obj
 	@echo ... chatbridge.i
 	@echo ... chatbridge.s
@@ -1164,9 +1383,21 @@ help:
 	@echo ... customizeedit.obj
 	@echo ... customizeedit.i
 	@echo ... customizeedit.s
+	@echo ... filedownloader.obj
+	@echo ... filedownloader.i
+	@echo ... filedownloader.s
+	@echo ... fileuploader.obj
+	@echo ... fileuploader.i
+	@echo ... fileuploader.s
+	@echo ... findfaileddialog.obj
+	@echo ... findfaileddialog.i
+	@echo ... findfaileddialog.s
 	@echo ... findsuccessdialog.obj
 	@echo ... findsuccessdialog.i
 	@echo ... findsuccessdialog.s
+	@echo ... friendinfopage.obj
+	@echo ... friendinfopage.i
+	@echo ... friendinfopage.s
 	@echo ... friendlabel.obj
 	@echo ... friendlabel.i
 	@echo ... friendlabel.s
@@ -1176,9 +1407,18 @@ help:
 	@echo ... grouptipitem.obj
 	@echo ... grouptipitem.i
 	@echo ... grouptipitem.s
+	@echo ... handler_func.obj
+	@echo ... handler_func.i
+	@echo ... handler_func.s
 	@echo ... httpmgr.obj
 	@echo ... httpmgr.i
 	@echo ... httpmgr.s
+	@echo ... imagecropperdialog.obj
+	@echo ... imagecropperdialog.i
+	@echo ... imagecropperdialog.s
+	@echo ... imagecropperlabel.obj
+	@echo ... imagecropperlabel.i
+	@echo ... imagecropperlabel.s
 	@echo ... listitembase.obj
 	@echo ... listitembase.i
 	@echo ... listitembase.s
@@ -1224,6 +1464,9 @@ help:
 	@echo ... userdata.obj
 	@echo ... userdata.i
 	@echo ... userdata.s
+	@echo ... userinfopage.obj
+	@echo ... userinfopage.i
+	@echo ... userinfopage.s
 	@echo ... usermgr.obj
 	@echo ... usermgr.i
 	@echo ... usermgr.s

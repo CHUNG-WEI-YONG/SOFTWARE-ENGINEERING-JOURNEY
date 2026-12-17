@@ -328,7 +328,7 @@ Qt6QuickWidgets_DIR:PATH=C:/Qt/6.11.1/mingw_64/lib/cmake/Qt6QuickWidgets
 Qt6Quick_DIR:PATH=C:/Qt/6.11.1/mingw_64/lib/cmake/Qt6Quick
 
 //The directory containing a CMake configuration file for Qt6TaskTree.
-Qt6TaskTree_DIR:PATH=C:/Qt/6.11.1/mingw_64/lib/cmake/Qt6TaskTree
+Qt6TaskTree_DIR:PATH=Qt6TaskTree_DIR-NOTFOUND
 
 //The directory containing a CMake configuration file for Qt6WidgetsTools.
 Qt6WidgetsTools_DIR:PATH=C:/Qt/6.11.1/mingw_64/lib/cmake/Qt6WidgetsTools

@@ -13,6 +13,9 @@ public:
     Q_INVOKABLE void loadMoreHistoryFromQML(const QString& target);
     Q_INVOKABLE void uploadFileFromQml(const QString& target,const QString& file_path);
     Q_INVOKABLE void downloadFileFromQml(const QString& fileUrl,const QString& saveFileName);
+    Q_INVOKABLE void pauseUploadFromQml(const QString &friendName, const QString &fileName);
+    Q_INVOKABLE void resumeUploadFromQml(const QString &friendName, const QString &fileName);
+    Q_INVOKABLE void cancelUploadFromQml(const QString &friendName, const QString &fileName);
 
 signals:
     void sig_user_switched(QString name, bool isOnline, QString lastTime,QString logoPath, QVariantList history);

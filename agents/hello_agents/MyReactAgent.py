@@ -1,9 +1,10 @@
 from MyAgents import HelloAgent
 import re
+from hello_agents import ReActAgent, HelloAgentsLLM, Config, Message, ToolRegistry
 from typing import Optional, List, Tuple
 from MyAgents import HelloAgent, ToolRegistry
-from Config import Config
-from message import Message
+from core.Config import Config
+from hello_agents.core.message import Message
 MY_REACT_PROMPT = """你是一个具备推理和行动能力的AI助手。你可以通过思考分析问题，然后调用合适的工具来获取信息，最终给出准确的答案。
 
 ## 可用工具
@@ -31,3 +32,57 @@ Action: 选择一个行动，格式必须是以下之一:
 
 现在开始你的推理和行动:
 """
+
+class MyReactAgent(ReActAgent):
+    def __init__(
+        self,
+        name: str,
+        llm: HelloAgentsLLM,
+        tool_registry: ToolRegistry,
+        system_prompt: Optional[str] = None,
+        config: Optional[Config] = None,
+        max_steps: int = 5,
+        custom_prompt: Optional[str] = None
+    ):
+        super().__init__(name, llm, system_prompt, config)
+        self.tool_registry = tool_registry
+        self.max_steps = max_steps
+        self.current_history: List[str] = []
+        self.prompt_template = custom_prompt if custom_prompt else MY_REACT_PROMPT
+        self.llm=llm
+        print(f"✅ {name} 初始化完成，最大步数: {max_steps}")
+
+    def run(self,input_text:str,**kwargs):
+        curr_count=0
+        self.history=[]
+        print(f"Start to solve  : {input_text}")
+        while curr_count<=self.max_steps:
+            curr_count+=1
+            tool_desc=self.tool_registry.get_tools_description()
+            history_str="\n".join(self.current_history)
+            prompt=self.prompt_template.format(
+                 tools=tool_desc,
+                question=input_text,
+                history=history_str
+            )
+            content=[{"role":"user","content":prompt}]
+            rsp=self.llm.invoke(content,**kwargs)
+            thought , action =self._parse_action(rsp)
+            if action and action.startswith("Finish"):
+                final_answer = self._parse_action_input(action)
+                self.add_message(Message(input_text, "user"))
+                self.add_message(Message(final_answer, "assistant"))
+                return final_answer
+            if action:
+                tool_name,tool_input=self._parse_action(action)
+                observation=self.tool_registry.execute_tool(tool_name,tool_input)
+                self.current_history.append(f"Action: {action}")
+                self.current_history.append(f"Observation: {observation}")
+        final_answer = "抱歉，我无法在限定步数内完成这个任务。"
+        self.add_message(Message(input_text, "user"))
+        self.add_message(Message(final_answer, "assistant"))
+        return final_answer
+            
+
+
+    

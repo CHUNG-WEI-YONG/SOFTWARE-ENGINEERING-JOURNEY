@@ -104,6 +104,9 @@ struct SearchInfo {
         : _uid(uid), _name(name), _nick(nick), _desc(desc), _sex(sex), _icon(icon) {}
 };
 
+Q_DECLARE_METATYPE(SearchInfo);
+Q_DECLARE_METATYPE(std::shared_ptr<SearchInfo>);
+
 struct AuthInfo {
     int _uid;
     QString _name;
@@ -239,6 +242,7 @@ public:
     QString _nick;
     int     _sex;
 };
+Q_DECLARE_METATYPE(std::shared_ptr<AddFriendApply>)
 
 struct ApplyInfo {
     ApplyInfo(int uid, QString name, QString desc,
@@ -517,4 +521,23 @@ private:
     QMap<int, std::shared_ptr<ChatDataBase>> _msg_map;
     QMap<QString, std::shared_ptr<ChatDataBase>> _msg_unrsp_map;
 };
+
+Q_DECLARE_METATYPE(FileToken)
+Q_DECLARE_METATYPE(ChatThreadInfo)
+Q_DECLARE_METATYPE(AuthInfo)
+Q_DECLARE_METATYPE(AuthRsp)
+Q_DECLARE_METATYPE(FriendInfo)
+Q_DECLARE_METATYPE(UserInfo)
+Q_DECLARE_METATYPE(ApplyInfo)
+
+// If you pass std::shared_ptr of these objects in Signals:
+Q_DECLARE_METATYPE(std::shared_ptr<AuthInfo>)
+Q_DECLARE_METATYPE(std::shared_ptr<AuthRsp>)
+Q_DECLARE_METATYPE(std::shared_ptr<FriendInfo>)
+Q_DECLARE_METATYPE(std::shared_ptr<UserInfo>)
+Q_DECLARE_METATYPE(std::shared_ptr<ChatDataBase>)
+Q_DECLARE_METATYPE(std::shared_ptr<TextChatData>)
+Q_DECLARE_METATYPE(std::shared_ptr<FileChatData>)
+Q_DECLARE_METATYPE(std::shared_ptr<ChatThreadData>)
+
 #endif // USERDATA_H

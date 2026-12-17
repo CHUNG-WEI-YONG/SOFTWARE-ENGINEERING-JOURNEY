@@ -53,6 +53,8 @@ enum class ReqId{
     ID_DOWNLOAD_FILE_RSP=1036,
     ID_NOTIFY_OFFLINE=1037,
 };
+Q_DECLARE_METATYPE(ReqId);
+
 enum class Modules{
     REGISTERMOD=0,
     RESETMOD=1,

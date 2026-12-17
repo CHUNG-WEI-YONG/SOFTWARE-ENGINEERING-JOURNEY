@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui"
+    "cmake.sourceDirectory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }

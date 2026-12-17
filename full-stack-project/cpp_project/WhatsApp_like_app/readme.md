@@ -112,3 +112,6 @@ For downloading it is the same , the qt will get info from chatserver, sending i
 Setting and renewing the full logic for saving the chat memory and message inside the mysql databse , the session is identified by a thread id with private chat type and group chat type 
 , and also the message id is being saved with its content while file message has its id links to a further database which store the url , md5 and other file info , then adding full logic 
 of return the message before during log in and the qt client side logic
+
+## DAY 29
+Adding the logic inside client side to receive respond from the server to identify the message is being send successfully or not  then continue with the ui logic 

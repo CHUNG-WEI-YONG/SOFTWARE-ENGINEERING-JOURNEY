@@ -1,10 +1,11 @@
 import os
 from typing import Optional
 from openai import OpenAI
-from AiClient import AgentsLLM
+from ResearchAgent.agent.AiClient import AgentsLLM
 from dotenv import load_dotenv
 load_dotenv()
 class HelloAgent(AgentsLLM):
+    
     def __init__(self, model:Optional[str]=None, api_key:Optional[str]=None,
                  base_url:Optional[str]=None,provider:Optional[str]=None,**kwargs):
         if provider=="modelScope":

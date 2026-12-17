@@ -13,9 +13,11 @@ public:
     FileUploader(const FileToken& tokenInfo,const QString& localPath,QObject *parent=nullptr);
     ~FileUploader();
 
+
 public slots:
     // 连接到 QThread::started 的主入口
     void startUpload();
+    void pause();
 signals:
     // 跨线程通知主界面的进度与状态
     void sig_progress(qint64 sentBytes, qint64 totalBytes);
@@ -45,6 +47,8 @@ private:
 
     static constexpr quint16 ID_FILE_UPLOAD_REQ = 1001; // 与服务器约定的请求 MsgID
     static constexpr qint64 CHUNK_SIZE = 65536;        // 64 KB 分块
+    void cleanupSoc();
+    bool is_paused{false};
 };
 
 #endif // FILEUPLOADER_H

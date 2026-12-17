@@ -217,6 +217,60 @@
 },
 {
   "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\findfaileddialog.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\findfaileddialog.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/findfaileddialog.cpp",
+  "output": "CMakeFiles/qtui.dir/findfaileddialog.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\handler_func.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\handler_func.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/handler_func.cpp",
+  "output": "CMakeFiles/qtui.dir/handler_func.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\authfriend.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\authfriend.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/authfriend.cpp",
+  "output": "CMakeFiles/qtui.dir/authfriend.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\friendinfopage.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\friendinfopage.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/friendinfopage.cpp",
+  "output": "CMakeFiles/qtui.dir/friendinfopage.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\fileuploader.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\fileuploader.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/fileuploader.cpp",
+  "output": "CMakeFiles/qtui.dir/fileuploader.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\filedownloader.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\filedownloader.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/filedownloader.cpp",
+  "output": "CMakeFiles/qtui.dir/filedownloader.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\userinfopage.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\userinfopage.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/userinfopage.cpp",
+  "output": "CMakeFiles/qtui.dir/userinfopage.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\imagecropperdialog.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\imagecropperdialog.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/imagecropperdialog.cpp",
+  "output": "CMakeFiles/qtui.dir/imagecropperdialog.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
+  "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\imagecropperlabel.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\full-stack-project\\cpp_project\\WhatsApp_like_app\\qtui\\imagecropperlabel.cpp",
+  "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/full-stack-project/cpp_project/WhatsApp_like_app/qtui/imagecropperlabel.cpp",
+  "output": "CMakeFiles/qtui.dir/imagecropperlabel.cpp.obj"
+},
+{
+  "directory": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build",
   "command": "C:\\msys64\\mingw64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKWIDGETS_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles/qtui.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\qtui.dir\\qtui_autogen\\EWIEGA46WW\\qrc_resources.cpp.obj -c C:\\Users\\ASUSTUF\\Desktop\\SE_JOURNEY\\build\\qtui_autogen\\EWIEGA46WW\\qrc_resources.cpp",
   "file": "C:/Users/ASUSTUF/Desktop/SE_JOURNEY/build/qtui_autogen/EWIEGA46WW/qrc_resources.cpp",
   "output": "CMakeFiles/qtui.dir/qtui_autogen/EWIEGA46WW/qrc_resources.cpp.obj"
